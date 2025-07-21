@@ -1,0 +1,48 @@
+{% extends "base_pet.html" %}
+
+{% block title %}Adoptable Pets{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">Our Adoptable Pets</h2>
+
+<div class="row mb-4 justify-content-center">
+    <div class="col-md-8 text-center filter-buttons">
+        <p class="mb-2">Filter by Adoption Status:</p>
+        <div class="btn-group" role="group" aria-label="Adoption Status Filter">
+            {% for status in adoption_statuses %}
+            <a href="{{ url_for('pet_list', status=status) }}" 
+               class="btn btn-outline-primary {% if selected_status == status %}active{% endif %}">
+                {{ status }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% if pets %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for pet in pets %}
+        <div class="col">
+            <div class="card pet-card">
+                {% if pet.image %}
+                    <img src="{{ url_for('static', filename='images/pets/' + pet.image) }}" class="card-img-top pet-card-img" alt="{{ pet.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title mb-1">{{ pet.name }} ({{ pet.species }})</h5>
+                    <p class="card-text text-muted mb-2">{{ pet.breed }} - {{ pet.age }} years old - {{ pet.gender }}</p>
+                    <p class="card-text">{{ pet.description[:100] }}...</p>
+                    <span class="badge status-badge rounded-pill status-{{ pet.status }}">{{ pet.status }}</span>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <a href="{{ url_for('pet_detail', pet_id=pet.id) }}" class="btn btn-primary btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info text-center py-4" role="alert">
+        No pets found matching your criteria.
+    </div>
+{% endif %}
+{% endblock %}
